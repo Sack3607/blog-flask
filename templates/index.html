@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Snacks Orgánicos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+     
+ <div class="logo-container">
+    <img src="{{ url_for('static', filename='Logo2.png') }}" alt="logo" class="Logo">
+    <h2>Delicious Food Jr</h2>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#comentarios">Comentarios</a></li>
+    <li><a href="https://sackery.github.io/Delicious-food-jr.github.io/" target="_blank">Volver Pg</a></li>
+  </ul>
+  
+</nav>
+
+<section id="inicio" class="hero">
+  <h1>Bienvenidos a <br>
+    Delicious Food JR S.A.S
+  </h1>
+  <p>Comprometidos con la calidad y el bienestar de las mascotas a través de snacks naturales e innovadores.</p>
+</section>
+
+<section class="contenido">
+
+  <h2>¿Qué snack eliges para tu mascota? Descubre por qué lo orgánico marca la diferencia </h2>
+  <p>En Deliciuous Food Jr queremos conocerte y saber más de tu mascota                     . Hoy te 
+invitamos a leer, opinar y compartir tu experiencia, porque cada mascota es diferente y tu 
+opinión también cuenta     . </p>
+  <img src="{{ url_for('static', filename='Organica.jpeg') }}">
+
+  <!-- <h2 id="beneficios">🐶 Beneficios</h2>
+  <ul>
+    <li>✔ Mejor digestión</li>
+    <li>✔ Menos alergias</li>
+    <li>✔ Pelaje saludable</li>
+    <li>✔ Más energía</li>
+  </ul> -->
+</section>
+
+
+<section class="contenido">
+
+  <h2>¿Qué tipo de snacks le das a tu mascota? </h2>
+  <p>Muchas veces compramos snacks sin leer los ingredientes, confiando en que son buenos 
+solo porque se venden para mascotas.Pero....</p>
+<h2>¿Alguna vez te has preguntado qué contienen realmente? </h2>
+  <p>Los snacks orgánicos están elaborados con ingredientes naturales, sin químicos ni 
+conservantes artificiales, lo que los hace más seguros y saludables. </p>
+  <img src="{{ url_for('static', filename='Comida1.jpg') }}">
+  <div class="opinar">
+  <a href="#comentario">Déjanos en los comentarios</a>
+    </div>
+</section>
+
+<section class="contenido">
+
+  <h2>¿Lees los ingredientes antes de comprar snacks para tu mascota?👇</h2>
+  <p>🐕Beneficios reales que notarás en tu mascota .</p>
+  <p>Cuando eliges snacks orgánicos, puedes notar cambios positivos como: </p>
+  <p>Muchos de nuestros clientes nos cuentan que sus mascotas se sienten más activas y felices 
+desde que cambiaron a una alimentación más natural.  </p>
+  <img src="{{ url_for('static', filename='Comida2.jpeg') }}">
+  <h2 id="beneficios">🐶 Beneficios</h2>
+  <ul>
+    <li><p>✔ Mejor digestión</p></li>
+    <li><p>✔ Menos alergias </p></li>
+    <li><p>✔ Pelaje saludable</p></li>
+    <li><p>✔ Más energía</p></li>
+  </ul>
+  <div class="opinar">
+  <a href="#comentario">Déjanos en los comentarios </a>
+    </div>
+</section>
+
+<section class="contenido">
+
+  <h2>¿Has notado algún cambio en tu mascota cuando cambiaste su alimentación? Escríbelo 
+abajo🐾</h2>
+  <p> ❌Snacks comerciales vs  🌿Snacks orgánicos </p>
+    <p>Los snacks comerciales suelen tener colorantes y saborizantes artificiales que a largo plazo 
+pueden afectar la salud de tu mascota. </p>
+<p>En Deliciuous Food Jr elaboramos nuestros snacks de forma artesanal, usando solo 
+ingredientes naturales y orgánicos, cuidando cada proceso. </p>
+  <img src="{{ url_for('static', filename='organico.jpg') }}">
+  <div class="opinar">
+  <a href="#comentario">Déjanos en los comentarios</a>
+    </div>
+</section>
+
+<section class="contenido">
+
+  <h2>🧑‍🍳¿Cómo elaboramos nuestros snacks? </h2>
+  <p>Nuestros snacks son preparados con amor, responsabilidad y pensando en el bienestar de tu 
+mascota. No usamos químicos ni ingredientes artificiales. </p>
+<img src="{{ url_for('static', filename='naturales1.jpg') }}">
+    <p>Creemos que un premio también puede ser saludable💚.</p>
+  <div class="opinar">
+  <a href="#comentario">Déjanos en los comentarios</a>
+    </div>
+</section>
+
+<section class="contenido">
+  <h2>¿Qué tipo de snacks le das actualmente?</h2>
+   <div class="opinar">
+  <a href="#comentario">Déjanos en los comentarios</a>
+    </div>
+   <h2>¿Te gustaría que habláramos de algún tema en el próximo blog? </h2>
+    <div class="opinar">
+  <a href="#comentario">Déjanos en los comentarios</a>
+    </div>
+  <p>Este blog no sería lo mismo sin ti. Queremos crear una comunidad donde todos aprendamos 
+a cuidar mejor a nuestras mascotas.  </p>
+<img src="{{ url_for('static', filename='perro1.jpg') }}">
+    
+ 
+</section>
+
+
+<section id="comentarios" class="comentarios">
+  <h3>💬 Comentarios anónimos</h3>
+
+  <!-- FORMULARIO -->
+  <form method="POST" class="form-comentario" id="comentario">
+    <textarea name="comentario" placeholder="Escribe tu comentario..." required></textarea>
+    <button type="submit">Comentar</button>
+  </form>
+
+
+
+
+<div class="lista-comentarios">
+  {% for c in comentarios %}
+    <div class="comentario-card">
+
+      <div class="avatar">
+        <img src="{{ url_for('static', filename='avatar.png') }}" alt="avatar">
+      </div>
+
+      <div class="contenido-comentario">
+        <p class="texto">{{ c[1] }}</p>
+        <span class="autor">— Usuario Anónimo</span>
+
+        <div class="acciones">
+          <a href="/editar/{{ c[0] }}">✏️ Editar</a>
+          <a href="/borrar/{{ c[0] }}" onclick="return confirm('¿Borrar comentario?')">🗑️ Borrar</a>
+        </div>
+      </div>
+
+    </div>
+  {% endfor %}
+</div>
+
+<div>
+<footer>
+  <p>🐾 Un premio saludable es una forma de amor</p>
+</footer>
+</div>
+</body>
+
+</html>

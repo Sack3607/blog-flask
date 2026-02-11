@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar comentario</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+
+<section class="comentarios">
+  <h2>✏️ Editar comentario</h2>
+
+  <form method="POST" class="form-comentario">
+    <textarea name="comentario" required>{{ comentario }}</textarea>
+    <button type="submit">Guardar</button>
+    <a href="/">Cancelar</a>
+  </form>
+</section>
+
+</body>
+</html>
